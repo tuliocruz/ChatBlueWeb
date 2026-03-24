@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 210 20% 97%;
+    --foreground: 215 28% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 12%;
+
+    /* Brand blue */
+    --primary: 214 85% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 214 85% 55%;
+    --primary-glow: 214 85% 65%;
+    --primary-subtle: 214 75% 95%;
+
+    /* Secondaries */
+    --secondary: 210 30% 93%;
+    --secondary-foreground: 215 28% 20%;
+
+    --muted: 210 25% 91%;
+    --muted-foreground: 215 18% 48%;
+
+    --accent: 214 85% 92%;
+    --accent-foreground: 214 85% 30%;
+
+    --destructive: 0 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 22% 88%;
+    --input: 214 22% 88%;
+    --ring: 214 85% 42%;
+
+    --radius: 0.5rem;
+
+    /* Chat specific */
+    --chat-bg: 210 30% 95%;
+    --chat-sent: 214 85% 42%;
+    --chat-sent-foreground: 0 0% 100%;
+    --chat-received: 0 0% 100%;
+    --chat-received-foreground: 215 28% 12%;
+    --sidebar-chat: 0 0% 100%;
+    --sidebar-header: 214 55% 35%;
+    --sidebar-header-foreground: 0 0% 100%;
+    --panel-bg: 0 0% 100%;
+    --hover-item: 214 50% 96%;
+    --active-item: 214 60% 93%;
+    --separator: 214 22% 90%;
+    --timestamp: 215 18% 55%;
+    --unread-badge: 214 85% 42%;
+    --online-dot: 142 70% 45%;
+    --qr-bg: 0 0% 100%;
+    --qr-border: 214 60% 88%;
+    --input-bg: 210 25% 97%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 28% 20%;
+    --sidebar-primary: 214 85% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 50% 95%;
+    --sidebar-accent-foreground: 214 85% 30%;
+    --sidebar-border: 214 22% 90%;
+    --sidebar-ring: 214 85% 42%;
+  }
+
+  .dark {
+    /* Core surfaces */
+    --background: 214 35% 10%;
+    --foreground: 210 25% 92%;
+
+    --card: 214 32% 14%;
+    --card-foreground: 210 25% 92%;
+
+    --popover: 214 32% 14%;
+    --popover-foreground: 210 25% 92%;
+
+    /* Brand blue */
+    --primary: 214 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 214 80% 65%;
+    --primary-glow: 214 80% 72%;
+    --primary-subtle: 214 50% 20%;
+
+    /* Secondaries */
+    --secondary: 214 30% 18%;
+    --secondary-foreground: 210 25% 85%;
+
+    --muted: 214 28% 20%;
+    --muted-foreground: 215 18% 58%;
+
+    --accent: 214 50% 22%;
+    --accent-foreground: 214 80% 75%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 28% 22%;
+    --input: 214 28% 22%;
+    --ring: 214 80% 55%;
+
+    /* Chat specific */
+    --chat-bg: 214 38% 8%;
+    --chat-sent: 214 80% 40%;
+    --chat-sent-foreground: 0 0% 100%;
+    --chat-received: 214 32% 16%;
+    --chat-received-foreground: 210 25% 92%;
+    --sidebar-chat: 214 32% 12%;
+    --sidebar-header: 214 40% 14%;
+    --sidebar-header-foreground: 210 25% 92%;
+    --panel-bg: 214 32% 12%;
+    --hover-item: 214 35% 18%;
+    --active-item: 214 40% 22%;
+    --separator: 214 28% 20%;
+    --timestamp: 215 18% 52%;
+    --unread-badge: 214 80% 55%;
+    --online-dot: 142 65% 50%;
+    --qr-bg: 214 32% 14%;
+    --qr-border: 214 40% 28%;
+    --input-bg: 214 30% 16%;
+
+    /* Sidebar */
+    --sidebar-background: 214 35% 10%;
+    --sidebar-foreground: 210 25% 85%;
+    --sidebar-primary: 214 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 40% 20%;
+    --sidebar-accent-foreground: 214 80% 70%;
+    --sidebar-border: 214 28% 20%;
+    --sidebar-ring: 214 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.45);
+  }
+}
+
+@layer utilities {
+  .chat-bg {
+    background-color: hsl(var(--chat-bg));
+  }
+
+  .panel-bg {
+    background-color: hsl(var(--panel-bg));
+  }
+
+  .sidebar-header-bg {
+    background-color: hsl(var(--sidebar-header));
+    color: hsl(var(--sidebar-header-foreground));
+  }
+
+  .hover-item:hover {
+    background-color: hsl(var(--hover-item));
+  }
+
+  .active-item {
+    background-color: hsl(var(--active-item));
+  }
+
+  .text-timestamp {
+    color: hsl(var(--timestamp));
+  }
+
+  .bubble-sent {
+    background-color: hsl(var(--chat-sent));
+    color: hsl(var(--chat-sent-foreground));
+  }
+
+  .bubble-received {
+    background-color: hsl(var(--chat-received));
+    color: hsl(var(--chat-received-foreground));
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.25s ease-out;
+  }
+
+  .animate-slide-right {
+    animation: slideRight 0.2s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
